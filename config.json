@@ -1,0 +1,53 @@
+{
+  "marca": {
+    "nombre": "CORI ATELIER",
+    "subtitulo": "SILENCE",
+    "slogan": "Donde el lujo habla en silencio",
+    "historia": "Fundada en Lima, Perú, CORI ATELIER nació de la convicción de que los objetos más significativos de nuestra vida merecen ser guardados con la misma dignidad que representan. Cada pieza que creamos es el resultado de horas de diseño, selección de materiales y trabajo artesanal. No fabricamos cajas. Creamos experiencias que perduran.",
+    "logo": "",
+    "whatsapp": "51987654321",
+    "email": "contacto@coriatelier.com",
+    "instagram": "https://instagram.com/coriatelier",
+    "tiktok": "https://tiktok.com/@coriatelier",
+    "facebook": "https://facebook.com/coriatelier"
+  },
+  "tienda": {
+    "moneda": "PEN",
+    "simboloMoneda": "S/",
+    "envioGratis": true,
+    "montoMinimoEnvioGratis": 150.00,
+    "costoEnvio": 15.00,
+    "mensajeEnvio": "Envío gratis en pedidos mayores a S/ 150"
+  },
+  "metodoPago": {
+    "yape": {
+      "activo": true,
+      "nombre": "Yape",
+      "numero": "987 654 321",
+      "instrucciones": "Envía el pago al número 987 654 321 a nombre de Cori Atelier y adjunta el comprobante por WhatsApp."
+    },
+    "plin": {
+      "activo": true,
+      "nombre": "Plin",
+      "numero": "987 654 321",
+      "instrucciones": "Realiza la transferencia Plin al 987 654 321. Envía el comprobante a nuestro WhatsApp para confirmar tu pedido."
+    },
+    "tarjeta": {
+      "activo": true,
+      "nombre": "Tarjeta de Crédito / Débito",
+      "instrucciones": "Serás redirigido a nuestra pasarela de pago segura (próximamente Stripe). Por ahora contáctanos por WhatsApp para coordinar el pago."
+    },
+    "transferencia": {
+      "activo": false,
+      "nombre": "Transferencia Bancaria",
+      "banco": "BCP",
+      "cuenta": "XXX-XXXXXXXX-X-XX",
+      "instrucciones": "Transferencia a Cuenta BCP. Envía el voucher por WhatsApp."
+    }
+  },
+  "seo": {
+    "titulo": "CORI ATELIER (SILENCE) — Lujo que habla en silencio",
+    "descripcion": "Cajas y estuches de lujo artesanales. Cada pieza es única, confeccionada a mano con materiales premium en Lima, Perú.",
+    "keywords": "cajas de lujo, estuches premium, regalo de lujo, artesanía peruana, cori atelier"
+  }
+}

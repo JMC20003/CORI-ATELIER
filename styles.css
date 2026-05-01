@@ -1,0 +1,2242 @@
+/* ================================================================
+   CORI ATELIER (SILENCE) — styles.css
+   Hoja de estilos principal del e-commerce de lujo
+
+   ÍNDICE:
+   1. Variables CSS (paleta de colores, tipografías, espaciados)
+   2. Reset y Base
+   3. Cursor personalizado
+   4. Loader de página
+   5. Navbar / Navegación
+   6. Sección Hero
+   7. Sección Colección / Productos
+   8. Tarjeta de Producto
+   9. Banner Intermedio
+   10. Sección Marca / Historia
+   11. Footer
+   12. WhatsApp flotante
+   13. Carrito (panel lateral)
+   14. Modal Producto
+   15. Modal Checkout
+   16. Modales Legales
+   17. Toast / Notificaciones
+   18. Animaciones y Utilidades
+   19. Responsive (Mobile First)
+================================================================ */
+
+/* ================================================================
+   1. VARIABLES CSS
+   Para cambiar la paleta de colores edita aquí, se aplica en toda la web.
+================================================================ */
+:root {
+  /* ── Paleta principal ────────────────────────────────────────── */
+  --negro:        #0D0D0D;   /* Negro mate principal               */
+  --negro-suave:  #1A1A1A;   /* Negro para fondos alternos         */
+  --negro-medio:  #2A2A2A;   /* Bordes y separadores oscuros       */
+  --beige:        #D6C2A1;   /* Beige cálido principal             */
+  --beige-claro:  #EDE4D5;   /* Beige muy claro para fondos        */
+  --beige-oscuro: #B8A484;   /* Beige oscuro para hover            */
+  --cobre:        #B87333;   /* Cobre metálico principal           */
+  --cobre-claro:  #D4924A;   /* Cobre claro para hover             */
+  --blanco:       #F5F2ED;   /* Blanco cálido (no puro)            */
+  --gris-texto:   #8A8279;   /* Gris para texto secundario         */
+
+  /* ── Tipografías ─────────────────────────────────────────────── */
+  --fuente-titulo: 'Cinzel', Georgia, serif;           /* Títulos principales      */
+  --fuente-serif:  'Cormorant Garamond', Georgia, serif; /* Subtítulos, citas      */
+  --fuente-body:   'Montserrat', Arial, sans-serif;    /* Cuerpo, botones, UI      */
+
+  /* ── Espaciados ──────────────────────────────────────────────── */
+  --seccion-padding: 100px;
+  --nav-height: 80px;
+
+  /* ── Transiciones ────────────────────────────────────────────── */
+  --trans-rapida: 0.2s ease;
+  --trans-media:  0.4s ease;
+  --trans-lenta:  0.7s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Sombras ─────────────────────────────────────────────────── */
+  --sombra-suave:   0 4px 30px rgba(0,0,0,0.08);
+  --sombra-media:   0 8px 50px rgba(0,0,0,0.15);
+  --sombra-fuerte:  0 20px 80px rgba(0,0,0,0.25);
+  --sombra-cobre:   0 8px 30px rgba(184,115,51,0.3);
+}
+
+/* ================================================================
+   2. RESET Y BASE
+================================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--fuente-body);
+  background-color: var(--negro);
+  color: var(--beige-claro);
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none; /* Oculta el cursor nativo para usar el personalizado */
+}
+
+/* En móvil el cursor personalizado no es práctico */
+@media (hover: none) {
+  body { cursor: auto; }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--trans-rapida);
+}
+
+ul { list-style: none; }
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--fuente-body);
+}
+
+input, textarea, select {
+  font-family: var(--fuente-body);
+}
+
+/* ── Selección de texto ──────────────────────────────────────── */
+::selection {
+  background-color: var(--cobre);
+  color: var(--blanco);
+}
+
+/* ================================================================
+   3. CURSOR PERSONALIZADO
+   Solo se muestra en dispositivos con mouse (hover: hover)
+================================================================ */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--cobre);
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(184,115,51,0.6);
+  transition: transform 0.12s ease, width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+/* Estado hover: cursor se expande sobre elementos interactivos */
+body.cursor-hover .cursor-ring {
+  width: 50px;
+  height: 50px;
+  border-color: var(--cobre);
+}
+
+@media (hover: none) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ================================================================
+   4. LOADER DE PÁGINA
+================================================================ */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--negro);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.page-loader.oculto {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.loader-marca {
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  letter-spacing: 0.5em;
+  color: var(--beige);
+  opacity: 0;
+  animation: loaderFadeIn 0.6s 0.2s forwards;
+}
+
+.loader-line {
+  width: 120px;
+  height: 1px;
+  background: var(--negro-medio);
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.loader-line span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--cobre);
+  animation: loaderBar 1.2s 0.5s forwards cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.loader-sub {
+  font-family: var(--fuente-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  color: var(--gris-texto);
+  opacity: 0;
+  animation: loaderFadeIn 0.6s 0.8s forwards;
+}
+
+@keyframes loaderFadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes loaderBar {
+  to { width: 100%; }
+}
+
+/* ================================================================
+   5. NAVBAR / NAVEGACIÓN
+================================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  transition: background var(--trans-media), box-shadow var(--trans-media),
+              height var(--trans-media);
+}
+
+/* Estado al hacer scroll: navbar se oscurece */
+.navbar.scrolled {
+  background: rgba(13,13,13,0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(214,194,161,0.1);
+  height: 65px;
+}
+
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo de la marca en navbar */
+.nav-logo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+  letter-spacing: 0.35em;
+  color: var(--beige);
+  transition: color var(--trans-rapida);
+}
+
+.nav-logo span {
+  color: var(--cobre);
+}
+
+.nav-logo:hover {
+  color: var(--blanco);
+}
+
+/* Menú de navegación */
+.nav-menu {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color var(--trans-rapida);
+}
+
+/* Línea animada bajo el link al hacer hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--cobre);
+  transition: width var(--trans-media);
+}
+
+.nav-link:hover,
+.nav-link.activo {
+  color: var(--beige);
+}
+
+.nav-link:hover::after,
+.nav-link.activo::after {
+  width: 100%;
+}
+
+/* Iconos de acción en navbar */
+.nav-acciones {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-icono {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gris-texto);
+  font-size: 0.9rem;
+  border-radius: 50%;
+  transition: color var(--trans-rapida), background var(--trans-rapida);
+  position: relative;
+}
+
+.nav-icono:hover {
+  color: var(--beige);
+  background: rgba(214,194,161,0.08);
+}
+
+/* Contador de ítems en el carrito */
+.carrito-contador {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--cobre);
+  color: var(--blanco);
+  font-size: 0.6rem;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity var(--trans-rapida), transform var(--trans-rapida);
+}
+
+.carrito-contador.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hamburguesa para menú móvil */
+.hamburguesa {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+}
+
+.hamburguesa span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--beige);
+  transition: transform var(--trans-media), opacity var(--trans-rapida);
+  transform-origin: center;
+}
+
+.hamburguesa.abierto span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.hamburguesa.abierto span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburguesa.abierto span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Barra de búsqueda expandible */
+.barra-busqueda {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--negro-suave);
+  border-top: 1px solid var(--negro-medio);
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  height: 0;
+  overflow: hidden;
+  transition: height var(--trans-media);
+}
+
+.barra-busqueda.abierta {
+  height: 60px;
+}
+
+.barra-busqueda input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--beige);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  outline: none;
+}
+
+.barra-busqueda input::placeholder {
+  color: var(--gris-texto);
+}
+
+#btnCerrarBusqueda {
+  color: var(--gris-texto);
+  transition: color var(--trans-rapida);
+}
+
+#btnCerrarBusqueda:hover {
+  color: var(--beige);
+}
+
+/* ================================================================
+   6. SECCIÓN HERO
+   Para cambiar la imagen de fondo del hero, modifica la propiedad
+   background-image abajo. Usa una URL de imagen de alta calidad.
+================================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /*
+    IMAGEN DE FONDO DEL HERO
+    → Para cambiar: reemplaza la URL entre url("...") 
+    → Para usar un video: agrega <video> en index.html y oculta este background
+  */
+  background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Efecto parallax suave */
+}
+
+/* Overlay oscuro semitransparente sobre la imagen */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(13,13,13,0.7) 0%,
+    rgba(13,13,13,0.4) 50%,
+    rgba(13,13,13,0.8) 100%
+  );
+}
+
+/* Textura grain sobre el hero */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-contenido {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 20px;
+  max-width: 900px;
+}
+
+/* Línea decorativa con texto lateral */
+.hero-linea-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 30px;
+  opacity: 0;
+  animation: revealFade 1s 1.8s forwards;
+}
+
+.hero-linea-top span {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: rgba(214,194,161,0.4);
+}
+
+.hero-linea-top em {
+  font-family: var(--fuente-serif);
+  font-style: italic;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--gris-texto);
+}
+
+.hero-pretitulo {
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 16px;
+}
+
+/* Título principal del hero */
+.hero-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 0.9;
+  color: var(--blanco);
+  margin-bottom: 20px;
+}
+
+.hero-silence {
+  font-family: var(--fuente-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  letter-spacing: 0.6em;
+  color: var(--beige);
+  margin-bottom: 16px;
+}
+
+.hero-slogan {
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: var(--gris-texto);
+  text-transform: uppercase;
+  margin-bottom: 50px;
+}
+
+/* Botones del hero */
+.hero-botones {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Hint de scroll al fondo del hero */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+  opacity: 0;
+  animation: revealFade 1s 2.5s forwards;
+}
+
+.hero-scroll-hint span {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: rgba(214,194,161,0.2);
+  overflow: hidden;
+}
+
+.scroll-line span {
+  display: block;
+  width: 100%;
+  height: 50%;
+  background: var(--cobre);
+  animation: scrollLine 2s 2.5s infinite;
+}
+
+@keyframes scrollLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+/* ================================================================
+   7. SECCIÓN COLECCIÓN / PRODUCTOS
+================================================================ */
+.coleccion {
+  padding: var(--seccion-padding) 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Encabezado de sección reutilizable */
+.seccion-encabezado {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.seccion-subtitulo {
+  font-family: var(--fuente-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--cobre);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.seccion-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--beige);
+  margin-bottom: 16px;
+}
+
+.seccion-descripcion {
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+  letter-spacing: 0.08em;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Filtros de categoría */
+.filtros-categoria {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 50px;
+}
+
+.filtro-btn {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 8px 22px;
+  border: 1px solid var(--negro-medio);
+  color: var(--gris-texto);
+  border-radius: 0;
+  transition: all var(--trans-media);
+  background: transparent;
+}
+
+.filtro-btn:hover,
+.filtro-btn.activo {
+  border-color: var(--cobre);
+  color: var(--beige);
+  background: rgba(184,115,51,0.08);
+}
+
+/* Grid de productos */
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* Mensaje sin resultados */
+.sin-resultados {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--gris-texto);
+  font-style: italic;
+  grid-column: 1 / -1;
+}
+
+/* ================================================================
+   8. TARJETA DE PRODUCTO
+   El efecto hover hace zoom en la imagen y aparece sombra cobre
+================================================================ */
+.tarjeta-producto {
+  background: var(--negro-suave);
+  border: 1px solid var(--negro-medio);
+  cursor: pointer;
+  transition: transform var(--trans-media), box-shadow var(--trans-media),
+              border-color var(--trans-media);
+  position: relative;
+  overflow: hidden;
+
+  /* Animación de entrada al hacer scroll */
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.tarjeta-producto.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s ease, transform 0.7s ease,
+              box-shadow var(--trans-media), border-color var(--trans-media);
+}
+
+/* Hover en la tarjeta completa */
+.tarjeta-producto:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-cobre);
+  border-color: rgba(184,115,51,0.3);
+}
+
+/* Contenedor de imagen con overflow hidden para el zoom */
+.tarjeta-imagen {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--negro-medio);
+}
+
+.tarjeta-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Zoom en la imagen al hacer hover en la tarjeta */
+.tarjeta-producto:hover .tarjeta-imagen img {
+  transform: scale(1.08);
+}
+
+/* Overlay de la tarjeta con botón de "ver producto" */
+.tarjeta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13,13,13,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--trans-media);
+}
+
+.tarjeta-producto:hover .tarjeta-overlay {
+  opacity: 1;
+}
+
+.tarjeta-overlay-btn {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  border: 1px solid rgba(245,242,237,0.6);
+  padding: 12px 24px;
+  transform: translateY(10px);
+  transition: transform var(--trans-media), border-color var(--trans-rapida),
+              background var(--trans-rapida);
+}
+
+.tarjeta-producto:hover .tarjeta-overlay-btn {
+  transform: translateY(0);
+}
+
+.tarjeta-overlay-btn:hover {
+  background: var(--cobre);
+  border-color: var(--cobre);
+}
+
+/* Etiqueta (badge) del producto: "Nuevo", "Exclusivo", etc. */
+.tarjeta-etiqueta {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--cobre);
+  color: var(--blanco);
+  padding: 4px 10px;
+  z-index: 2;
+}
+
+/* Información de la tarjeta */
+.tarjeta-info {
+  padding: 20px 22px;
+}
+
+.tarjeta-categoria {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 6px;
+}
+
+.tarjeta-nombre {
+  font-family: var(--fuente-serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--beige);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.tarjeta-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--negro-medio);
+}
+
+/* Precio del producto: se carga dinámicamente desde products.json */
+.tarjeta-precio {
+  font-family: var(--fuente-serif);
+  font-size: 1.2rem;
+  color: var(--blanco);
+  font-weight: 300;
+}
+
+.tarjeta-precio span {
+  font-size: 0.8rem;
+  color: var(--cobre);
+  margin-right: 2px;
+}
+
+/* Botón rápido "agregar" en la tarjeta */
+.tarjeta-btn-carrito {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(184,115,51,0.15);
+  border: 1px solid rgba(184,115,51,0.4);
+  color: var(--cobre);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--trans-rapida);
+}
+
+.tarjeta-btn-carrito:hover {
+  background: var(--cobre);
+  color: var(--blanco);
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* ================================================================
+   9. BANNER INTERMEDIO
+   Para cambiar imagen: modifica background-image abajo
+================================================================ */
+.banner-medio {
+  position: relative;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13,13,13,0.75);
+}
+
+.banner-contenido {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 40px;
+}
+
+.banner-cita {
+  font-family: var(--fuente-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  color: var(--beige-claro);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.banner-firma {
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--cobre);
+  text-transform: uppercase;
+}
+
+/* ================================================================
+   10. SECCIÓN MARCA / HISTORIA
+================================================================ */
+.marca {
+  padding: var(--seccion-padding) 40px;
+  background: var(--negro-suave);
+}
+
+.marca-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.marca-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--beige);
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.marca-separador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.marca-separador span {
+  display: block;
+  width: 50px;
+  height: 1px;
+  background: var(--cobre);
+}
+
+.marca-historia {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--gris-texto);
+  margin-bottom: 36px;
+}
+
+/* Frame de imagen de la sección marca */
+.marca-img-frame {
+  position: relative;
+}
+
+.marca-img-frame img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Marco decorativo desplazado */
+.marca-img-deco {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 70%;
+  height: 70%;
+  border: 1px solid rgba(184,115,51,0.4);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Tarjeta flotante con dato de la marca */
+.marca-dato-flotante {
+  position: absolute;
+  bottom: 30px;
+  left: -30px;
+  background: var(--cobre);
+  padding: 20px 28px;
+  text-align: center;
+}
+
+.dato-numero {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  color: var(--blanco);
+  font-weight: 700;
+}
+
+.dato-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,242,237,0.8);
+  margin-top: 4px;
+}
+
+/* ================================================================
+   11. FOOTER
+================================================================ */
+.footer {
+  background: #080808;
+  padding: 80px 40px 0;
+  border-top: 1px solid var(--negro-medio);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 60px;
+}
+
+.footer-logo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+  letter-spacing: 0.4em;
+  color: var(--beige);
+  margin-bottom: 4px;
+}
+
+.footer-tagline {
+  font-family: var(--fuente-serif);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--cobre);
+  letter-spacing: 0.3em;
+  margin-bottom: 16px;
+}
+
+.footer-desc {
+  font-size: 0.8rem;
+  color: var(--gris-texto);
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 280px;
+}
+
+/* Íconos de redes sociales en el footer */
+.footer-redes {
+  display: flex;
+  gap: 12px;
+}
+
+.red-social {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--negro-medio);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+  transition: all var(--trans-rapida);
+  border-radius: 50%;
+}
+
+.red-social:hover {
+  border-color: var(--cobre);
+  color: var(--cobre);
+  background: rgba(184,115,51,0.1);
+  transform: translateY(-3px);
+}
+
+.red-social.whatsapp-btn:hover {
+  border-color: #25D366;
+  color: #25D366;
+  background: rgba(37,211,102,0.1);
+}
+
+.footer-heading {
+  font-family: var(--fuente-titulo);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--beige);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--negro-medio);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a,
+.footer-links span {
+  font-size: 0.8rem;
+  color: var(--gris-texto);
+  transition: color var(--trans-rapida), padding-left var(--trans-rapida);
+}
+
+.footer-links a:hover {
+  color: var(--beige);
+  padding-left: 6px;
+}
+
+.footer-contacto li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-contacto i {
+  color: var(--cobre);
+  font-size: 0.75rem;
+  width: 14px;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 0;
+  border-top: 1px solid var(--negro-medio);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-bottom p {
+  font-size: 0.72rem;
+  color: var(--gris-texto);
+  letter-spacing: 0.05em;
+}
+
+.footer-hecho i {
+  color: var(--cobre);
+  font-size: 0.65rem;
+}
+
+/* ================================================================
+   12. WHATSAPP FLOTANTE
+================================================================ */
+.whatsapp-flotante {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 55px;
+  height: 55px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #fff;
+  z-index: 800;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform var(--trans-rapida), box-shadow var(--trans-rapida);
+}
+
+.whatsapp-flotante:hover {
+  transform: scale(1.1) rotate(-10deg);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+}
+
+/* Tooltip del botón de WhatsApp */
+.whatsapp-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--negro-suave);
+  color: var(--beige);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  padding: 6px 14px;
+  white-space: nowrap;
+  border: 1px solid var(--negro-medio);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--trans-rapida);
+}
+
+.whatsapp-flotante:hover .whatsapp-tooltip {
+  opacity: 1;
+}
+
+/* ================================================================
+   13. CARRITO (PANEL LATERAL)
+================================================================ */
+/* Overlay oscuro detrás del panel */
+.carrito-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1500;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--trans-media), visibility var(--trans-media);
+}
+
+.carrito-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Panel lateral del carrito */
+.carrito-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 100vw);
+  height: 100vh;
+  background: var(--negro-suave);
+  border-left: 1px solid var(--negro-medio);
+  z-index: 1600;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--trans-lenta);
+}
+
+.carrito-panel.abierto {
+  transform: translateX(0);
+}
+
+.carrito-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--negro-medio);
+}
+
+.carrito-header h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 0.9rem;
+  letter-spacing: 0.25em;
+  color: var(--beige);
+}
+
+.carrito-cerrar {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gris-texto);
+  border-radius: 50%;
+  transition: all var(--trans-rapida);
+}
+
+.carrito-cerrar:hover {
+  color: var(--beige);
+  background: var(--negro-medio);
+}
+
+/* Lista de ítems */
+.carrito-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 28px;
+}
+
+.carrito-items::-webkit-scrollbar {
+  width: 4px;
+}
+
+.carrito-items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.carrito-items::-webkit-scrollbar-thumb {
+  background: var(--negro-medio);
+  border-radius: 2px;
+}
+
+/* Estado vacío del carrito */
+.carrito-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  text-align: center;
+}
+
+.carrito-vacio i {
+  font-size: 2.5rem;
+  color: var(--negro-medio);
+}
+
+.carrito-vacio p {
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+}
+
+/* Ítem individual en el carrito */
+.carrito-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--negro-medio);
+}
+
+.carrito-item-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  background: var(--negro-medio);
+}
+
+.carrito-item-nombre {
+  font-family: var(--fuente-serif);
+  font-size: 0.95rem;
+  color: var(--beige);
+  margin-bottom: 6px;
+}
+
+.carrito-item-precio {
+  font-size: 0.8rem;
+  color: var(--cobre);
+}
+
+/* Controles de cantidad dentro del carrito */
+.carrito-item-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cantidad-carrito-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--negro-medio);
+  color: var(--gris-texto);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--trans-rapida);
+}
+
+.cantidad-carrito-btn:hover {
+  border-color: var(--cobre);
+  color: var(--cobre);
+}
+
+.cantidad-carrito-num {
+  font-size: 0.85rem;
+  color: var(--beige);
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Botón eliminar ítem del carrito */
+.carrito-item-eliminar {
+  color: var(--gris-texto);
+  font-size: 0.75rem;
+  transition: color var(--trans-rapida);
+  align-self: flex-start;
+  padding: 4px;
+}
+
+.carrito-item-eliminar:hover {
+  color: #E05555;
+}
+
+/* Resumen de totales del carrito */
+.carrito-resumen {
+  padding: 20px 28px;
+  border-top: 1px solid var(--negro-medio);
+  background: rgba(0,0,0,0.3);
+}
+
+.resumen-linea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.82rem;
+  color: var(--gris-texto);
+}
+
+.resumen-total {
+  font-family: var(--fuente-serif);
+  font-size: 1.1rem;
+  color: var(--beige);
+  border-top: 1px solid var(--negro-medio);
+  padding-top: 12px;
+  margin-top: 6px;
+}
+
+.envio-info {
+  font-size: 0.7rem;
+  color: var(--cobre);
+  text-align: center;
+  margin: 8px 0 16px;
+  font-style: italic;
+}
+
+/* ================================================================
+   14. MODAL DE PRODUCTO
+================================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--trans-media), visibility var(--trans-media);
+}
+
+.modal-overlay.abierto {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal de producto */
+.modal-producto {
+  background: var(--negro-suave);
+  border: 1px solid var(--negro-medio);
+  max-width: 960px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(30px) scale(0.97);
+  transition: transform var(--trans-lenta);
+}
+
+.modal-overlay.abierto .modal-producto {
+  transform: translateY(0) scale(1);
+}
+
+.modal-producto::-webkit-scrollbar { width: 4px; }
+.modal-producto::-webkit-scrollbar-thumb { background: var(--negro-medio); }
+
+.modal-cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gris-texto);
+  border-radius: 50%;
+  z-index: 10;
+  background: rgba(13,13,13,0.8);
+  transition: all var(--trans-rapida);
+}
+
+.modal-cerrar:hover {
+  color: var(--blanco);
+  background: var(--negro-medio);
+}
+
+.modal-producto-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Galería del producto en el modal */
+.modal-galeria {
+  background: var(--negro);
+}
+
+.galeria-principal {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+.galeria-principal img,
+.galeria-principal video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Botones prev/next de la galería */
+.galeria-prev,
+.galeria-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(13,13,13,0.7);
+  color: var(--beige);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background var(--trans-rapida);
+}
+
+.galeria-prev { left: 12px; }
+.galeria-next { right: 12px; }
+
+.galeria-prev:hover,
+.galeria-next:hover {
+  background: var(--cobre);
+}
+
+/* Miniaturas de la galería */
+.galeria-thumbs {
+  display: flex;
+  gap: 6px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.galeria-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity var(--trans-rapida), outline var(--trans-rapida);
+  flex-shrink: 0;
+}
+
+.galeria-thumb.activo {
+  opacity: 1;
+  outline: 1px solid var(--cobre);
+}
+
+/* Info del modal de producto */
+.modal-info {
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-categoria {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cobre);
+  margin-bottom: 10px;
+}
+
+.modal-nombre {
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--beige);
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.modal-precio {
+  font-family: var(--fuente-serif);
+  font-size: 1.6rem;
+  color: var(--blanco);
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.modal-separador {
+  height: 1px;
+  background: var(--negro-medio);
+  margin-bottom: 20px;
+}
+
+.modal-descripcion {
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+  line-height: 1.9;
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.modal-stock {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--cobre);
+  margin-bottom: 20px;
+}
+
+/* Selector de cantidad en el modal */
+.cantidad-selector {
+  margin-bottom: 24px;
+}
+
+.cantidad-selector label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+  margin-bottom: 10px;
+}
+
+.cantidad-controles {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--negro-medio);
+  width: fit-content;
+}
+
+.cantidad-btn {
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  color: var(--gris-texto);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--trans-rapida);
+}
+
+.cantidad-btn:hover {
+  background: var(--negro-medio);
+  color: var(--beige);
+}
+
+#modalCantidad {
+  width: 50px;
+  height: 40px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--negro-medio);
+  border-right: 1px solid var(--negro-medio);
+  color: var(--beige);
+  font-size: 0.9rem;
+}
+
+/* Mensaje de confirmación de producto agregado */
+.msg-agregado {
+  font-size: 0.78rem;
+  text-align: center;
+  margin-top: 12px;
+  min-height: 20px;
+  color: #6FCF97;
+  font-style: italic;
+  opacity: 0;
+  transition: opacity var(--trans-media);
+}
+
+.msg-agregado.visible {
+  opacity: 1;
+}
+
+/* ================================================================
+   15. MODAL CHECKOUT
+================================================================ */
+.modal-checkout {
+  background: var(--negro-suave);
+  border: 1px solid var(--negro-medio);
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 48px 44px;
+  transform: translateY(30px) scale(0.97);
+  transition: transform var(--trans-lenta);
+}
+
+.modal-overlay.abierto .modal-checkout {
+  transform: translateY(0) scale(1);
+}
+
+.modal-checkout::-webkit-scrollbar { width: 4px; }
+.modal-checkout::-webkit-scrollbar-thumb { background: var(--negro-medio); }
+
+/* Indicador de pasos del checkout */
+.checkout-pasos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 36px;
+}
+
+.paso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+  transition: color var(--trans-media);
+}
+
+.paso.activo {
+  color: var(--beige);
+}
+
+.paso.completado {
+  color: var(--cobre);
+}
+
+.paso-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  transition: background var(--trans-media), border-color var(--trans-media);
+}
+
+.paso.activo .paso-num {
+  background: var(--cobre);
+  border-color: var(--cobre);
+  color: var(--blanco);
+}
+
+.paso.completado .paso-num {
+  background: var(--cobre);
+  border-color: var(--cobre);
+  color: var(--blanco);
+}
+
+.paso-linea {
+  width: 40px;
+  height: 1px;
+  background: var(--negro-medio);
+  margin: 0 8px;
+}
+
+.checkout-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  color: var(--beige);
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* Grupos de formulario */
+.form-grupo {
+  margin-bottom: 20px;
+}
+
+.form-grupo label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+  margin-bottom: 8px;
+}
+
+/* Inputs del formulario de checkout */
+.form-grupo input,
+.form-grupo textarea,
+.form-grupo select {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--negro-medio);
+  color: var(--beige-claro);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color var(--trans-rapida);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-grupo textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* Efecto focus en inputs */
+.form-grupo input:focus,
+.form-grupo textarea:focus,
+.form-grupo select:focus {
+  border-color: var(--cobre);
+}
+
+/* Input con error de validación */
+.form-grupo input.error,
+.form-grupo textarea.error {
+  border-color: #E05555;
+}
+
+.form-error {
+  display: block;
+  font-size: 0.7rem;
+  color: #E05555;
+  margin-top: 5px;
+  min-height: 16px;
+}
+
+/* Fila de dos columnas en el formulario */
+.form-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Métodos de pago */
+.metodos-pago {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Opción de método de pago */
+.metodo-pago-opcion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--negro-medio);
+  cursor: pointer;
+  transition: all var(--trans-rapida);
+}
+
+.metodo-pago-opcion:hover {
+  border-color: rgba(184,115,51,0.4);
+}
+
+.metodo-pago-opcion.seleccionado {
+  border-color: var(--cobre);
+  background: rgba(184,115,51,0.08);
+}
+
+.metodo-pago-opcion input[type="radio"] {
+  width: auto;
+  accent-color: var(--cobre);
+}
+
+.metodo-pago-nombre {
+  font-size: 0.85rem;
+  color: var(--beige);
+}
+
+/* Instrucciones del método de pago seleccionado */
+.pago-instrucciones {
+  padding: 14px 18px;
+  background: rgba(184,115,51,0.08);
+  border: 1px solid rgba(184,115,51,0.25);
+  margin-bottom: 20px;
+}
+
+.pago-instrucciones p {
+  font-size: 0.8rem;
+  color: var(--beige-claro);
+  line-height: 1.7;
+}
+
+/* Resumen mini del checkout */
+.checkout-resumen-mini {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--negro-medio);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 0.82rem;
+  color: var(--gris-texto);
+}
+
+.checkout-resumen-mini .total-linea {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.checkout-resumen-mini .total-final {
+  color: var(--beige);
+  font-weight: 500;
+  border-top: 1px solid var(--negro-medio);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+/* Botones del checkout */
+.checkout-botones {
+  display: flex;
+  gap: 12px;
+}
+
+/* Pantalla de confirmación */
+.confirmacion {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.confirmacion-icono {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(184,115,51,0.15);
+  border: 1px solid var(--cobre);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--cobre);
+  margin: 0 auto 24px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184,115,51,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(184,115,51,0); }
+}
+
+.confirmacion h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+  color: var(--beige);
+  margin-bottom: 16px;
+}
+
+.confirmacion-texto {
+  font-size: 0.85rem;
+  color: var(--gris-texto);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.confirmacion-num {
+  font-size: 0.75rem;
+  color: var(--cobre);
+  letter-spacing: 0.1em;
+  margin-bottom: 28px;
+}
+
+/* ================================================================
+   16. MODALES LEGALES
+================================================================ */
+.modal-legal {
+  background: var(--negro-suave);
+  border: 1px solid var(--negro-medio);
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 48px 44px;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform var(--trans-lenta);
+}
+
+.modal-legal-overlay.abierto .modal-legal {
+  transform: translateY(0);
+}
+
+.modal-legal h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  color: var(--beige);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--negro-medio);
+}
+
+.modal-legal-contenido {
+  font-size: 0.82rem;
+  color: var(--gris-texto);
+  line-height: 1.8;
+}
+
+.modal-legal-contenido h4 {
+  color: var(--beige);
+  font-family: var(--fuente-serif);
+  margin: 16px 0 8px;
+}
+
+/* ================================================================
+   17. TOAST / NOTIFICACIONES
+================================================================ */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--negro-suave);
+  border: 1px solid var(--negro-medio);
+  border-left: 3px solid var(--cobre);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 9000;
+  min-width: 260px;
+  max-width: 400px;
+  box-shadow: var(--sombra-fuerte);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toast.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.error {
+  border-left-color: #E05555;
+}
+
+.toast-icono {
+  color: var(--cobre);
+  font-size: 1rem;
+}
+
+.toast.error .toast-icono {
+  color: #E05555;
+}
+
+.toast-mensaje {
+  font-size: 0.8rem;
+  color: var(--beige-claro);
+  flex: 1;
+}
+
+/* ================================================================
+   18. BOTONES (SISTEMA GLOBAL)
+================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  font-family: var(--fuente-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--trans-media);
+  border: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto ripple en botones */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.06);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.btn:hover::before {
+  transform: translateX(0);
+}
+
+/* Botón primario: fondo cobre */
+.btn-primario {
+  background: var(--cobre);
+  color: var(--blanco);
+}
+
+.btn-primario:hover {
+  background: var(--cobre-claro);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-cobre);
+}
+
+.btn-primario:active {
+  transform: translateY(0);
+}
+
+/* Botón secundario: contorno beige */
+.btn-secundario {
+  background: transparent;
+  color: var(--beige);
+  border: 1px solid rgba(214,194,161,0.4);
+}
+
+.btn-secundario:hover {
+  border-color: var(--beige);
+  background: rgba(214,194,161,0.06);
+  transform: translateY(-2px);
+}
+
+/* Botón ancho completo */
+.btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ================================================================
+   18. ANIMACIONES DE ENTRADA (Reveal on scroll)
+================================================================ */
+
+/* Clase base: elemento invisible que "revela" al entrar en viewport */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delays para animaciones escalonadas */
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+.delay-4 { transition-delay: 0.6s; }
+
+/* Animaciones del hero (se disparan con JS al cargar la página) */
+@keyframes revealFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================================================
+   19. RESPONSIVE — MOBILE FIRST
+================================================================ */
+
+/* Tablet (≤ 1024px) */
+@media (max-width: 1024px) {
+  :root { --seccion-padding: 70px; }
+
+  .nav-inner { padding: 0 24px; }
+  .nav-menu { display: none; }
+  .hamburguesa { display: flex; }
+
+  /* Menú móvil desplegable */
+  .nav-menu.abierto {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(13,13,13,0.98);
+    backdrop-filter: blur(12px);
+    padding: 24px;
+    gap: 20px;
+    border-top: 1px solid var(--negro-medio);
+  }
+
+  .marca-inner {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .marca-imagen {
+    order: -1;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-marca-col {
+    grid-column: 1 / -1;
+  }
+
+  .modal-producto-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-principal {
+    aspect-ratio: 16/9;
+  }
+}
+
+/* Móvil (≤ 640px) */
+@media (max-width: 640px) {
+  :root {
+    --seccion-padding: 60px;
+    --nav-height: 65px;
+  }
+
+  .nav-inner { padding: 0 20px; }
+
+  .coleccion { padding: 60px 20px; }
+
+  .productos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .tarjeta-info { padding: 14px 16px; }
+  .tarjeta-nombre { font-size: 0.95rem; }
+
+  .hero-botones { flex-direction: column; align-items: center; }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .modal-checkout { padding: 32px 24px; }
+  .form-fila { grid-template-columns: 1fr; }
+
+  .checkout-botones { flex-direction: column; }
+
+  .marca { padding: 60px 20px; }
+  .marca-dato-flotante { left: 10px; bottom: 10px; padding: 14px 20px; }
+
+  .banner-medio {
+    background-attachment: scroll; /* Deshabilitar parallax en móvil por performance */
+  }
+
+  .hero {
+    background-attachment: scroll;
+  }
+
+  .whatsapp-flotante { bottom: 20px; right: 20px; width: 48px; height: 48px; }
+}
+
+/* Muy pequeño (≤ 380px) */
+@media (max-width: 380px) {
+  .productos-grid {
+    grid-template-columns: 1fr;
+  }
+}

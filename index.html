@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ============================================================
+       CORI ATELIER (SILENCE) — index.html
+       Página principal de e-commerce de lujo
+       
+       Para editar textos generales y configuración, modifica:
+         → data/config.json
+       Para editar productos, precios e imágenes, modifica:
+         → data/products.json
+  ============================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORI ATELIER (SILENCE) — Lujo que habla en silencio</title>
+  <meta name="description" content="Cajas y estuches de lujo artesanales. Cada pieza es única, confeccionada a mano con materiales premium.">
+
+  <!-- ── Google Fonts ─────────────────────────────────────────── -->
+  <!-- Cinzel: títulos con carácter romano, muy elegante           -->
+  <!-- Cormorant Garamond: serif refinada para subtítulos          -->
+  <!-- Montserrat: sans-serif limpia para cuerpo de texto          -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ── Font Awesome (íconos de redes sociales y UI) ─────────── -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- ── Hoja de estilos principal ────────────────────────────── -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       CURSOR PERSONALIZADO (solo escritorio)
+  ============================================================ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============================================================
+       LOADER DE PANTALLA INICIAL
+       Se oculta automáticamente cuando carga la página
+  ============================================================ -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <p class="loader-marca">CORI ATELIER</p>
+      <div class="loader-line"><span></span></div>
+      <p class="loader-sub">SILENCE</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BARRA DE NAVEGACIÓN
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <!-- Logo / Nombre de marca (editar en config.json → marca.nombre) -->
+      <a href="#inicio" class="nav-logo" id="navLogo">
+        CORI <span>ATELIER</span>
+      </a>
+
+      <!-- Menú principal -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="#coleccion" class="nav-link">Colección</a></li>
+        <li><a href="#marca" class="nav-link">Nuestra Marca</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+
+      <!-- Acciones de navegación -->
+      <div class="nav-acciones">
+        <!-- Botón de búsqueda -->
+        <button class="nav-icono" id="btnBuscar" aria-label="Buscar productos">
+          <i class="fas fa-search"></i>
+        </button>
+        <!-- Botón carrito con contador -->
+        <button class="nav-icono carrito-btn" id="btnCarrito" aria-label="Ver carrito de compras">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="carrito-contador" id="carritoContador">0</span>
+        </button>
+        <!-- Hamburguesa para móvil -->
+        <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de búsqueda expandible -->
+    <div class="barra-busqueda" id="barraBusqueda">
+      <input type="search" placeholder="Buscar productos..." id="inputBusqueda" autocomplete="off">
+      <button id="btnCerrarBusqueda" aria-label="Cerrar búsqueda"><i class="fas fa-times"></i></button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       SECCIÓN 1: HERO
+       Para cambiar el video/imagen de fondo: ajusta en CSS la propiedad
+       background-image del selector .hero o agrega un <video> aquí.
+  ============================================================ -->
+  <section class="hero" id="inicio">
+    <!-- Fondo con overlay y textura grain -->
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+
+    <!-- Contenido central -->
+    <div class="hero-contenido">
+      <!-- Línea decorativa superior -->
+      <div class="hero-linea-top">
+        <span></span><em>Lima, Perú</em><span></span>
+      </div>
+
+      <p class="hero-pretitulo reveal-up">Colección 2026</p>
+      <!-- Título principal: editar en config.json → marca.nombre y marca.subtitulo -->
+      <h1 class="hero-titulo reveal-up delay-1">
+        CORI<br>ATELIER
+      </h1>
+      <p class="hero-silence reveal-up delay-2">( SILENCE )</p>
+      <p class="hero-slogan reveal-up delay-3">Donde el lujo habla en silencio</p>
+
+      <div class="hero-botones reveal-up delay-4">
+        <a href="#coleccion" class="btn btn-primario">
+          <span>Explorar Colección</span>
+          <i class="fas fa-arrow-down"></i>
+        </a>
+        <a href="#marca" class="btn btn-secundario">Nuestra Historia</a>
+      </div>
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="hero-scroll-hint">
+      <span>Desliza</span>
+      <div class="scroll-line"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 2: PRODUCTOS / COLECCIÓN
+       Los productos se cargan dinámicamente desde data/products.json
+       No edites el HTML de las tarjetas aquí; edita el JSON.
+  ============================================================ -->
+  <section class="coleccion" id="coleccion">
+    <div class="seccion-encabezado">
+      <p class="seccion-subtitulo">— Artesanía de Lujo —</p>
+      <h2 class="seccion-titulo">Nuestra Colección</h2>
+      <p class="seccion-descripcion">Cada pieza es confeccionada a mano, pensada para perdurar.</p>
+    </div>
+
+    <!-- Filtros de categoría (se generan dinámicamente desde el JSON) -->
+    <div class="filtros-categoria" id="filtrosCat">
+      <button class="filtro-btn activo" data-cat="todos">Todos</button>
+      <!-- Más botones se agregan con JS según las categorías del JSON -->
+    </div>
+
+    <!-- Grid de productos — se llena con JavaScript -->
+    <div class="productos-grid" id="productosGrid">
+      <!-- Las tarjetas de producto se generan en script.js → renderizarProductos() -->
+    </div>
+
+    <!-- Mensaje si no hay resultados de búsqueda -->
+    <div class="sin-resultados" id="sinResultados" style="display:none;">
+      <p>No se encontraron productos para tu búsqueda.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 3: BANNER INTERMEDIO
+  ============================================================ -->
+  <section class="banner-medio">
+    <div class="banner-overlay"></div>
+    <div class="banner-contenido">
+      <p class="banner-cita">"El verdadero lujo no grita.<br>Susurra."</p>
+      <span class="banner-firma">— CORI ATELIER</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN 4: MARCA / HISTORIA
+       Para editar: modifica config.json → marca.slogan y marca.historia
+  ============================================================ -->
+  <section class="marca" id="marca">
+    <div class="marca-inner">
+      <div class="marca-texto">
+        <p class="seccion-subtitulo">— Nuestra Esencia —</p>
+        <h2 class="marca-titulo" id="marcaSlogan">Donde el lujo habla en silencio</h2>
+        <div class="marca-separador"><span></span></div>
+        <p class="marca-historia" id="marcaHistoria">
+          Fundada en Lima, Perú, CORI ATELIER nació de la convicción de que los objetos más
+          significativos de nuestra vida merecen ser guardados con la misma dignidad que representan.
+          Cada pieza que creamos es el resultado de horas de diseño, selección de materiales y
+          trabajo artesanal. No fabricamos cajas. Creamos experiencias que perduran.
+        </p>
+        <a href="#coleccion" class="btn btn-primario">Ver Colección</a>
+      </div>
+      <div class="marca-imagen">
+        <div class="marca-img-frame">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" 
+               alt="Artesanía Cori Atelier" loading="lazy">
+          <div class="marca-img-deco"></div>
+        </div>
+        <!-- Tarjeta flotante con dato de marca -->
+        <div class="marca-dato-flotante">
+          <p class="dato-numero">100%</p>
+          <p class="dato-label">Artesanal</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER / PIE DE PÁGINA
+       Para editar: modifica config.json → marca (redes, contacto, etc.)
+  ============================================================ -->
+  <footer class="footer" id="contacto">
+    <div class="footer-inner">
+
+      <!-- Col 1: Marca -->
+      <div class="footer-col footer-marca-col">
+        <p class="footer-logo" id="footerLogo">CORI ATELIER</p>
+        <p class="footer-tagline">( SILENCE )</p>
+        <p class="footer-desc">Lujo artesanal confeccionado en Lima, Perú. Cada pieza, única.</p>
+        <!-- Redes sociales: editar URLs en config.json → marca -->
+        <div class="footer-redes">
+          <a href="#" class="red-social" id="linkInstagram" aria-label="Instagram" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="red-social" id="linkTiktok" aria-label="TikTok" target="_blank">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="#" class="red-social" id="linkFacebook" aria-label="Facebook" target="_blank">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <!-- WhatsApp: editar número en config.json → marca.whatsapp -->
+          <a href="#" class="red-social whatsapp-btn" id="linkWhatsapp" aria-label="WhatsApp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Navegación -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Navegación</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#coleccion">Colección</a></li>
+          <li><a href="#marca">Nuestra Marca</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Contacto -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Contacto</h4>
+        <ul class="footer-links footer-contacto">
+          <li>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:contacto@coriatelier.com" id="footerEmail">contacto@coriatelier.com</a>
+          </li>
+          <li>
+            <i class="fab fa-whatsapp"></i>
+            <a href="#" id="footerWhatsapp">WhatsApp</a>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Lima, Perú</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Legal -->
+      <div class="footer-col">
+        <h4 class="footer-heading">Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#" onclick="mostrarModal('politicaPrivacidad')">Política de Privacidad</a></li>
+          <li><a href="#" onclick="mostrarModal('terminosCondiciones')">Términos y Condiciones</a></li>
+          <li><a href="#" onclick="mostrarModal('politicaDevolucion')">Política de Devolución</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Línea inferior del footer -->
+    <div class="footer-bottom">
+      <p>&copy; <span id="anioActual"></span> CORI ATELIER (SILENCE). Todos los derechos reservados.</p>
+      <p class="footer-hecho">Hecho con <i class="fas fa-heart"></i> en Lima, Perú</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+  ============================================================ -->
+  <a href="#" class="whatsapp-flotante" id="whatsappFlotante" target="_blank" aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="whatsapp-tooltip">¿Tienes preguntas?</span>
+  </a>
+
+  <!-- ============================================================
+       PANEL DEL CARRITO (Sidebar derecho)
+  ============================================================ -->
+  <div class="carrito-overlay" id="carritoOverlay" aria-hidden="true"></div>
+  <aside class="carrito-panel" id="carritoPanel" aria-label="Carrito de compras">
+    <div class="carrito-header">
+      <h3>Tu Carrito</h3>
+      <button class="carrito-cerrar" id="carritoClose" aria-label="Cerrar carrito">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Lista de ítems en el carrito -->
+    <div class="carrito-items" id="carritoItems">
+      <!-- Los ítems se generan dinámicamente en script.js → renderizarCarrito() -->
+      <div class="carrito-vacio" id="carritoVacio">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Tu carrito está vacío</p>
+        <a href="#coleccion" class="btn btn-primario" onclick="cerrarCarrito()">Ver Colección</a>
+      </div>
+    </div>
+
+    <!-- Resumen de totales -->
+    <div class="carrito-resumen" id="carritoResumen" style="display:none;">
+      <div class="resumen-linea">
+        <span>Subtotal</span>
+        <span id="carritoSubtotal">S/ 0.00</span>
+      </div>
+      <div class="resumen-linea" id="envioLinea">
+        <span>Envío</span>
+        <span id="carritoEnvio">S/ 0.00</span>
+      </div>
+      <div class="resumen-linea resumen-total">
+        <span>Total</span>
+        <span id="carritoTotal">S/ 0.00</span>
+      </div>
+      <p class="envio-info" id="envioInfoMsg"></p>
+      <button class="btn btn-primario btn-full" id="btnProcederCheckout">
+        Proceder al Pago <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       MODAL: DETALLE DE PRODUCTO
+  ============================================================ -->
+  <div class="modal-overlay" id="modalProductoOverlay" aria-hidden="true">
+    <div class="modal-producto" id="modalProducto" role="dialog" aria-modal="true">
+      <button class="modal-cerrar" id="modalCerrar" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+      <div class="modal-producto-inner">
+
+        <!-- Galería de imágenes del producto -->
+        <div class="modal-galeria">
+          <div class="galeria-principal">
+            <img id="modalImgPrincipal" src="" alt="">
+            <!-- Si hay video, se muestra aquí -->
+            <video id="modalVideo" controls style="display:none;">
+              Tu navegador no soporta video HTML5.
+            </video>
+            <button class="galeria-prev" id="galeriaPrev" aria-label="Imagen anterior">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="galeria-next" id="galeriaNex" aria-label="Imagen siguiente">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          <!-- Miniaturas -->
+          <div class="galeria-thumbs" id="galeriaThumbs"></div>
+        </div>
+
+        <!-- Información del producto -->
+        <div class="modal-info">
+          <p class="modal-categoria" id="modalCategoria"></p>
+          <h2 class="modal-nombre" id="modalNombre"></h2>
+          <p class="modal-precio" id="modalPrecio"></p>
+          <div class="modal-separador"></div>
+          <p class="modal-descripcion" id="modalDescripcion"></p>
+
+          <!-- Disponibilidad -->
+          <p class="modal-stock" id="modalStock"></p>
+
+          <!-- Selector de cantidad -->
+          <div class="cantidad-selector">
+            <label for="modalCantidad">Cantidad:</label>
+            <div class="cantidad-controles">
+              <button class="cantidad-btn" id="cantidadMenos" aria-label="Disminuir cantidad">−</button>
+              <!-- Para cambiar la cantidad máxima, ajusta el atributo max en script.js -->
+              <input type="number" id="modalCantidad" min="1" max="99" value="1" readonly>
+              <button class="cantidad-btn" id="cantidadMas" aria-label="Aumentar cantidad">+</button>
+            </div>
+          </div>
+
+          <!-- Botón agregar al carrito -->
+          <button class="btn btn-primario btn-full btn-agregar-carrito" id="btnAgregarCarrito">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Agregar al Carrito</span>
+          </button>
+
+          <!-- Mensaje de confirmación -->
+          <p class="msg-agregado" id="msgAgregado"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL: CHECKOUT (FORMULARIO DE COMPRA)
+  ============================================================ -->
+  <div class="modal-overlay" id="modalCheckoutOverlay" aria-hidden="true">
+    <div class="modal-checkout" id="modalCheckout" role="dialog" aria-modal="true">
+      <button class="modal-cerrar" id="checkoutCerrar" aria-label="Cerrar checkout"><i class="fas fa-times"></i></button>
+
+      <!-- Pasos del checkout -->
+      <div class="checkout-pasos">
+        <div class="paso activo" data-paso="1">
+          <span class="paso-num">1</span> Datos
+        </div>
+        <div class="paso-linea"></div>
+        <div class="paso" data-paso="2">
+          <span class="paso-num">2</span> Pago
+        </div>
+        <div class="paso-linea"></div>
+        <div class="paso" data-paso="3">
+          <span class="paso-num">3</span> Confirmación
+        </div>
+      </div>
+
+      <!-- ── Paso 1: Datos personales ─────────────────────────── -->
+      <div class="checkout-paso-contenido" id="checkoutPaso1">
+        <h3 class="checkout-titulo">Datos de Entrega</h3>
+
+        <!--
+          FORMULARIO DE CHECKOUT
+          Validaciones HTML5: required, type="email", pattern
+          Para agregar/quitar campos, edita aquí y en script.js → procesarPedido()
+        -->
+        <form id="checkoutForm" novalidate>
+
+          <div class="form-grupo">
+            <label for="chkNombre">Nombre completo *</label>
+            <input type="text" id="chkNombre" name="nombre" required
+                   placeholder="Ej: María García Torres"
+                   autocomplete="name">
+            <span class="form-error" id="errNombre"></span>
+          </div>
+
+          <div class="form-grupo">
+            <label for="chkDireccion">Dirección de envío *</label>
+            <input type="text" id="chkDireccion" name="direccion" required
+                   placeholder="Ej: Av. Los Rosales 123, Miraflores"
+                   autocomplete="street-address">
+            <span class="form-error" id="errDireccion"></span>
+          </div>
+
+          <div class="form-fila">
+            <div class="form-grupo">
+              <label for="chkTelefono">Teléfono / Celular *</label>
+              <!--
+                PATTERN: acepta 7 a 10 dígitos (sin espacios ni guiones).
+                Para cambiar el patrón, edita el atributo pattern aquí.
+              -->
+              <input type="tel" id="chkTelefono" name="telefono" required
+                     pattern="\d{7,10}"
+                     placeholder="Ej: 987654321"
+                     autocomplete="tel">
+              <span class="form-error" id="errTelefono"></span>
+            </div>
+            <div class="form-grupo">
+              <label for="chkEmail">Correo electrónico *</label>
+              <input type="email" id="chkEmail" name="email" required
+                     placeholder="tu@correo.com"
+                     autocomplete="email">
+              <span class="form-error" id="errEmail"></span>
+            </div>
+          </div>
+
+          <div class="form-grupo">
+            <label for="chkNotas">Notas adicionales (opcional)</label>
+            <textarea id="chkNotas" name="notas" rows="2"
+                      placeholder="Instrucciones especiales de entrega, dedicatoria, etc."></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primario btn-full" id="btnSiguientePaso">
+            Continuar al Pago <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- ── Paso 2: Método de pago ────────────────────────────── -->
+      <div class="checkout-paso-contenido" id="checkoutPaso2" style="display:none;">
+        <h3 class="checkout-titulo">Método de Pago</h3>
+
+        <!-- Resumen del pedido -->
+        <div class="checkout-resumen-mini" id="checkoutResumenMini"></div>
+
+        <!--
+          MÉTODOS DE PAGO
+          Para activar/desactivar métodos, edita: data/config.json → metodoPago
+          Cada método tiene activo: true/false
+        -->
+        <div class="metodos-pago" id="metodosPago">
+          <!-- Se generan dinámicamente desde config.json en script.js → renderizarMetodosPago() -->
+        </div>
+
+        <!-- Instrucciones del método seleccionado -->
+        <div class="pago-instrucciones" id="pagoInstrucciones" style="display:none;">
+          <p id="pagoInstruccionesTexto"></p>
+        </div>
+
+        <div class="checkout-botones">
+          <button class="btn btn-secundario" id="btnVolverPaso1">
+            <i class="fas fa-arrow-left"></i> Volver
+          </button>
+          <button class="btn btn-primario" id="btnFinalizarCompra">
+            Finalizar Compra <i class="fas fa-check"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Paso 3: Confirmación ──────────────────────────────── -->
+      <div class="checkout-paso-contenido" id="checkoutPaso3" style="display:none;">
+        <div class="confirmacion">
+          <div class="confirmacion-icono">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3>¡Pedido Recibido!</h3>
+          <p class="confirmacion-texto" id="confirmacionTexto">
+            Hemos recibido tu pedido. Nos pondremos en contacto contigo pronto.
+          </p>
+          <p class="confirmacion-num" id="confirmacionNum"></p>
+          <!-- Botón para contactar por WhatsApp y confirmar pago -->
+          <a href="#" class="btn btn-primario" id="confirmacionWhatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i> Confirmar por WhatsApp
+          </a>
+          <button class="btn btn-secundario" id="btnVolverTienda">
+            Seguir Comprando
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODALES LEGALES (Privacidad, Términos, Devoluciones)
+  ============================================================ -->
+  <div class="modal-overlay modal-legal-overlay" id="modalLegalOverlay" aria-hidden="true">
+    <div class="modal-legal" id="modalLegal" role="dialog">
+      <button class="modal-cerrar" onclick="cerrarModalLegal()"><i class="fas fa-times"></i></button>
+      <h3 id="modalLegalTitulo"></h3>
+      <div class="modal-legal-contenido" id="modalLegalContenido"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NOTIFICACIÓN TOAST (mensajes de éxito/error)
+  ============================================================ -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <i class="toast-icono fas fa-check-circle"></i>
+    <span class="toast-mensaje" id="toastMensaje"></span>
+  </div>
+
+  <!-- ============================================================
+       SCRIPTS
+       El orden importa: script.js al final para que el DOM esté listo
+  ============================================================ -->
+  <script src="script.js"></script>
+</body>
+</html>

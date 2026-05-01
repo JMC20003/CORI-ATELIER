@@ -1,0 +1,139 @@
+{
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Caja Signature Noir",
+      "categoria": "Cajas de Lujo",
+      "precio": 120.00,
+      "descripcion": "Caja artesanal de acabado mate profundo en negro obsidiana. Cada pieza es confeccionada a mano con materiales de primera selección, pensada para preservar lo que más amas con una elegancia que no necesita explicación.",
+      "imagen": "https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=800&q=80",
+      "imagenAlt": "Caja de lujo negra exterior",
+      "imagenes": [
+        "https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=800&q=80",
+        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80"
+      ],
+      "video": "",
+      "destacado": true,
+      "stock": 15,
+      "etiqueta": "Más Vendido"
+    },
+    {
+      "id": 2,
+      "nombre": "Caja Édition Beige",
+      "categoria": "Cajas de Lujo",
+      "precio": 110.00,
+      "descripcion": "En beige cálido con textura lino refinada, esta caja evoca la suavidad de lo exclusivo. Interior acolchado en terciopelo marfil. Una pieza que habla sin palabras.",
+      "imagen": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80",
+      "imagenAlt": "Caja de lujo beige exterior",
+      "imagenes": [
+        "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80",
+        "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80"
+      ],
+      "video": "",
+      "destacado": true,
+      "stock": 20,
+      "etiqueta": "Nuevo"
+    },
+    {
+      "id": 3,
+      "nombre": "Estuche Cuero Cobre",
+      "categoria": "Estuches",
+      "precio": 185.00,
+      "descripcion": "Cuero de grano completo en tono cobrizo, trabajado a mano por artesanos seleccionados. El cierre magnético de latón envejecido añade un toque industrial que equilibra la elegancia pura.",
+      "imagen": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80",
+      "imagenAlt": "Estuche cuero cobre",
+      "imagenes": [
+        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80",
+        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80"
+      ],
+      "video": "",
+      "destacado": false,
+      "stock": 8,
+      "etiqueta": "Premium"
+    },
+    {
+      "id": 4,
+      "nombre": "Set Ritual Completo",
+      "categoria": "Sets",
+      "precio": 290.00,
+      "descripcion": "Nuestro set más completo: caja principal, estuche interior y sobre de seda. Todo en perfecta armonía de materiales. Ideal como regalo de alta distinción o para quienes no conciben la mediocridad.",
+      "imagen": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
+      "imagenAlt": "Set ritual completo",
+      "imagenes": [
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
+        "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80"
+      ],
+      "video": "",
+      "destacado": true,
+      "stock": 5,
+      "etiqueta": "Exclusivo"
+    },
+    {
+      "id": 5,
+      "nombre": "Sobre Seda Ivory",
+      "categoria": "Accesorios",
+      "precio": 65.00,
+      "descripcion": "Sobre de seda natural en color marfil, con cierre de cinta de raso. Para aquellos momentos en que la presentación es parte del regalo mismo. Delicado, pero memorable.",
+      "imagen": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80",
+      "imagenAlt": "Sobre de seda ivory",
+      "imagenes": [
+        "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80"
+      ],
+      "video": "",
+      "destacado": false,
+      "stock": 30,
+      "etiqueta": ""
+    },
+    {
+      "id": 6,
+      "nombre": "Bandeja Mármol Negro",
+      "categoria": "Decoración",
+      "precio": 210.00,
+      "descripcion": "Bandeja artesanal tallada en mármol negro veteado. Cada pieza es única por la naturaleza misma del material. Una presencia que transforma cualquier espacio en un altar de buen gusto.",
+      "imagen": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
+      "imagenAlt": "Bandeja de mármol negro",
+      "imagenes": [
+        "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80",
+        "https://images.unsplash.com/photo-1493563975167-4c89f69da33d?w=800&q=80"
+      ],
+      "video": "",
+      "destacado": false,
+      "stock": 6,
+      "etiqueta": "Artesanal"
+    },
+    {
+      "id": 7,
+      "nombre": "Caja Doble Compartimento",
+      "categoria": "Cajas de Lujo",
+      "precio": 155.00,
+      "descripcion": "Dos compartimentos perfectamente divididos por un separador de terciopelo. Exterior en negro mate con herrajes cobre. La solución más elegante para organizar lo que no tiene precio.",
+      "imagen": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+      "imagenAlt": "Caja doble compartimento",
+      "imagenes": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+      ],
+      "video": "",
+      "destacado": false,
+      "stock": 12,
+      "etiqueta": ""
+    },
+    {
+      "id": 8,
+      "nombre": "Vela Signature Silence",
+      "categoria": "Aromaterapia",
+      "precio": 89.00,
+      "descripcion": "Vela de cera de soja con fragancia exclusiva SILENCE. Notas de sándalo blanco, oud y vainilla negra. Una experiencia sensorial que define la filosofía de Cori Atelier: el lujo que se siente, no se presume.",
+      "imagen": "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=80",
+      "imagenAlt": "Vela Signature Silence",
+      "imagenes": [
+        "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=800&q=80",
+        "https://images.unsplash.com/photo-1574179015912-31c7c5a80d2a?w=800&q=80"
+      ],
+      "video": "",
+      "destacado": true,
+      "stock": 25,
+      "etiqueta": "Firma"
+    }
+  ]
+}
